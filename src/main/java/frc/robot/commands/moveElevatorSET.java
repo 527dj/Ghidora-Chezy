@@ -21,21 +21,14 @@ public class moveElevatorSET extends Command {
     }
 
     @Override
-    public void execute() {
-        // Nothing needed here — TalonFX is handling motion magic internally
-    }
-
-    @Override
     public void end(boolean interrupted) {
         System.out.println("Stopping Elevator, interrupted=" + interrupted);
-        // optional: cut power if you don’t want to hold position
-        // elevator.setSpeed(0);
+
     }
 
     @Override
     public boolean isFinished() {
-        // End when elevator is close enough to the target
         double error = Math.abs(elevator.getMasterPosition() - setPoint);
-        return error < 0.5; // tune tolerance as needed
+        return error < 0.5;
     }
 }

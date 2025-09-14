@@ -15,7 +15,10 @@ import frc.robot.commands.runElevator;
 import frc.robot.commands.moveRoller;
 import frc.robot.commands.setWristEndpoint;
 import frc.robot.commands.zeroWrist;
+import frc.robot.commands.runIntake;
+import frc.robot.commands.moveIntakeWrist;
 import frc.robot.subsystems.EndEffector;
+import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Elevator;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -32,6 +35,7 @@ public class RobotContainer {
     private double MaxAngularRate = RotationsPerSecond.of(0.75).in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
     private final Elevator elevator = new Elevator();
     private final EndEffector endEffector = new EndEffector();
+    private final Intake Intake = new Intake();
 
     /* Setting up bindings for necessary control of the swerve drive platform */
     private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
@@ -87,11 +91,15 @@ public class RobotContainer {
         drivetrain.registerTelemetry(logger::telemeterize);
 
         //=================DRIVER CONTROLS=================
-        joystick.x().whileTrue(new moveElevatorSET(elevator, Constants.elevatorL2));
+        //joystick.povDown().whileTrue(new moveElevatorSET(elevator, Constants.elevatorL2));
         joystick.leftBumper().whileTrue(new moveWrist(endEffector, Constants.wristSpeed));
         joystick.leftTrigger().whileTrue(new moveWrist(endEffector, -Constants.wristSpeed));
         joystick.rightBumper().whileTrue(new moveRoller(endEffector, Constants.rollerSpeed));
         joystick.rightTrigger().whileTrue(new moveRoller(endEffector, -Constants.rollerSpeed));
+        joystick.povUp().whileTrue(new moveIntakeWrist(Intake, Constants.intakeWristSpeed));
+        joystick.povDown().whileTrue(new moveIntakeWrist(Intake, -Constants.intakeWristSpeed));
+        joystick.povLeft().whileTrue(new runIntake(Intake, Constants.intakeSpeed));
+        joystick.povRight().whileTrue(new runIntake(Intake, -Constants.intakeSpeed));
 
         //=================OPERATOR CONTROLS=================
         //Zeroing

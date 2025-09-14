@@ -15,7 +15,6 @@ public class Elevator extends SubsystemBase {
     private final TalonFX elevatorMaster;
     private final TalonFX elevatorSlave;
 
-    // Track the current commanded setpoint for dashboard/debug
     private double setPoint = 0;
 
     // Cache a MotionMagic request object
@@ -58,19 +57,19 @@ public class Elevator extends SubsystemBase {
     }
 
     public void setSetpoint(double setPoint) {
-        System.out.println("ITS DOING THE THINGS");
+        System.out.println("Setting elevator setpoint to: " + setPoint);
         this.setPoint = setPoint;
-        elevatorMaster.setControl(m_request.withPosition(setPoint));
-        elevatorSlave.setControl(m_request.withPosition(setPoint));
+
+        // Ensure the master motor is set to Motion Magic or Position Control
+        elevatorMaster.setControl(new MotionMagicVoltage(setPoint));
+        elevatorSlave.setControl(new MotionMagicVoltage(setPoint));
     }
 
-    /** Open-loop manual control */
     public void setSpeed(double speed) {
         elevatorMaster.set(-speed);
         elevatorSlave.set(-speed);
     }
 
-    /** Reset encoder position to zero reference */
     public void zeroElevator() {
         elevatorMaster.setPosition(Constants.SUPERZERO);
         elevatorSlave.setPosition(Constants.SUPERZERO);

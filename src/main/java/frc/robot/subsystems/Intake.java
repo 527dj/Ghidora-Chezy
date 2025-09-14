@@ -6,27 +6,37 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 
 public class Intake extends SubsystemBase {
-    private final TalonFX intakeMotor;
+    private final TalonFX intakeRoller;
+    private final TalonFX intakeWrist;
+    private final TalonFX indexer;
 
-    public Intake(int motorID) {
-        intakeMotor = new TalonFX(Constants.INTAKE_MOTOR_ID);
+    public Intake() {
+        intakeRoller = new TalonFX(Constants.INTAKE_ROLLER_ID);
+        intakeWrist = new TalonFX(Constants.INTAKE_WRIST_ID);
+        indexer = new TalonFX(Constants.INDEXER_MOTOR_ID);
     }
 
-    public void run(double speed) {
-        intakeMotor.set(speed);
-    }
-
-    public void stop() {
-        intakeMotor.set(0);
+    public void moveRoller(double speed) {
+        intakeRoller.set(speed);
+        indexer.set(speed);
     }
 
     public double getRealSpeed(){
-        return intakeMotor.getVelocity().getValueAsDouble();
+        return intakeRoller.getVelocity().getValueAsDouble();
+    }
+
+    public void moveWrist(double speed) {
+        intakeWrist.set(speed);
+    }
+
+    public double getWristPosition(){
+        return intakeWrist.getPosition().getValueAsDouble();
     }
 
     @Override
     public void periodic() {
         SmartDashboard.putNumber("Intake Speed (Real):", getRealSpeed());  
         SmartDashboard.putNumber("Intake Speed (Set):", Constants.intakeSpeed); 
+        SmartDashboard.putNumber("Wrist Position", getWristPosition());
     }
 }

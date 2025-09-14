@@ -8,7 +8,9 @@ public class Constants {
     public static final int ELEVATOR_MASTER_ID = 19;
     public static final int ELEVATOR_SLAVE_ID = 20;
     //Intake
-    public static final int INTAKE_MOTOR_ID = 3;
+    public static final int INTAKE_ROLLER_ID = 3;
+    public static final int INTAKE_WRIST_ID = 4;
+    public static final int INDEXER_MOTOR_ID = 5;
     //EndEffector
     public static final int EndEffector_WRIST_MOTOR_ID = 17;
     public static final int EndEffector_ROLLER_MOTOR_ID = 18;
@@ -26,6 +28,7 @@ public class Constants {
     
     //Intake Constants
     public static final double intakeSpeed = 0.5;
+    public static final double intakeWristSpeed = 0.25;
 
     //EndEffector Constants
     public static final double wristSpeed = 0.1;

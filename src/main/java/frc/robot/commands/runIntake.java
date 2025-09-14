@@ -20,12 +20,12 @@ public class runIntake extends Command {
 
     @Override
     public void execute() {
-        Intake.run(speed);
+        Intake.moveRoller(speed);
     }
 
     @Override
     public void end(boolean interrupted) {
-        Intake.run(Constants.SUPERZERO);
+        Intake.moveRoller(Constants.SUPERZERO);
         System.out.println("Stopping Intake");
     }
 
